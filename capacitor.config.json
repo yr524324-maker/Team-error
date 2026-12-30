@@ -1,0 +1,9 @@
+{
+  "android": {
+    "allowMixedContent": false
+  },
+  "appId": "com.teamerror.guild",
+  "appName": "TEAMERROR",
+  "backgroundColor": "#0a0a0f",
+  "webDir": "dist"
+}

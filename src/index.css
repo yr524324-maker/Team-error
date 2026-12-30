@@ -1,0 +1,383 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #0a0a0f;
+  color: #f4f4f8;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.35);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.5), rgba(168, 85, 247, 0.5));
+  border-radius: 999px;
+  border: 2px solid #0a0a0f;
+}
+
+:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+@layer components {
+  .glass {
+    @apply rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl;
+  }
+  .glass-hover {
+    @apply transition duration-300 hover:border-cyan-300/40 hover:bg-white/[0.06] hover:shadow-glowCyan;
+  }
+  .input {
+    @apply w-full rounded-xl border border-white/10 bg-black/40 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 outline-none transition focus:border-cyan-300/60 focus:ring-2 focus:ring-cyan-400/20;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 px-4 py-2.5 text-sm font-bold text-white shadow-glowCyan transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-sm font-semibold text-zinc-200 transition hover:border-cyan-300/40 hover:text-white hover:shadow-glowCyan active:scale-[0.98];
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide;
+  }
+}
+
+/* Animated gradient mesh / aurora background */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  background:
+    radial-gradient(60rem 40rem at 15% -10%, rgba(34, 211, 238, 0.14), transparent 60%),
+    radial-gradient(50rem 36rem at 90% 0%, rgba(168, 85, 247, 0.14), transparent 60%),
+    radial-gradient(44rem 32rem at 50% 110%, rgba(245, 158, 11, 0.08), transparent 60%),
+    #0a0a0f;
+}
+.aurora::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 75%);
+}
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.55;
+  animation: drift 16s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(60px, 40px, 0) scale(1.15);
+  }
+}
+
+main h2 { animation: rise .6s ease-out both; }
+header .text-gradient { animation: shine 4s linear infinite; background-size: 200% auto; }
+.glass { animation: rise .5s ease-out both; }
+.btn-primary:hover { transform: translateY(-2px); }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes shine { 50% { filter: hue-rotate(70deg) brightness(1.25); } }
+
+.text-gradient {
+  background: linear-gradient(92deg, #67e8f9, #c084fc 55%, #fbbf24);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass:hover { background-image: radial-gradient(16rem circle at var(--x, 50%) var(--y, 50%), rgba(103,232,249,.16), transparent 70%); }
+@property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.beam { position: relative; }
+.beam::before { content: ''; position: absolute; inset: 0; padding: 2px; border-radius: inherit; pointer-events: none;
+  background: conic-gradient(from var(--angle), transparent 75%, #67e8f9, #c084fc, transparent);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; animation: spin-beam 5s linear infinite; }
+@keyframes spin-beam { to { --angle: 360deg; } }
+.btn-primary { position: relative; overflow: hidden; }
+.btn-primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.45), transparent 65%); transform: translateX(-100%); animation: shimmer 3.5s ease-in-out infinite; }
+@keyframes shimmer { 60%, 100% { transform: translateX(100%); } }
+
+:root { --accent-a: #22d3ee; --accent-b: #8b5cf6; }
+.btn-primary { background-image: linear-gradient(to right, var(--accent-a), var(--accent-b)) !important; }
+.text-gradient { background-image: linear-gradient(92deg, var(--accent-a), var(--accent-b) 55%, #fbbf24); }
+
+:root { --theme-bg: #0a0a0f; --theme-glow: rgba(34,211,238,.16); }
+body { background-color: var(--theme-bg) !important; }
+.glass:hover { background-image: radial-gradient(16rem circle at var(--x, 50%) var(--y, 50%), var(--theme-glow), transparent 70%); }
+.input:focus { border-color: var(--accent-a) !important; }
+
+/* Comfortable on desktop + mobile */
+html, body { overflow-x: hidden; max-width: 100vw; }
+img, video { max-width: 100%; height: auto; }
+@media (max-width: 767px) {
+  .input, input, select, textarea { font-size: 16px !important; } /* no auto-zoom on phone */
+  .btn-primary, .btn-ghost { min-height: 44px; }
+  .glass { border-radius: 1rem; }
+}
+@media (min-width: 768px) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.14); border-radius: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+}
+
+/* ===== 21st.dev-style animation pack (for everyone) ===== */
+.grid-overlay {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 75%);
+  animation: grid-drift 24s linear infinite;
+}
+@keyframes grid-drift { to { background-position: 44px 44px, 44px 44px; } }
+
+.text-gradient {
+  background-size: 200% auto;
+  animation: gradient-pan 5s ease-in-out infinite alternate;
+}
+@keyframes gradient-pan { to { background-position: 100% center; } }
+
+.glass { transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .35s, box-shadow .35s; }
+@media (hover: hover) {
+  .glass-hover:hover { transform: translateY(-4px) scale(1.005); }
+  .btn-primary:hover, .btn-ghost:hover { transform: translateY(-1px); }
+}
+.btn-primary:active, .btn-ghost:active { transform: scale(.97); }
+.btn-ghost { transition: transform .2s, border-color .25s, color .25s, box-shadow .25s; }
+
+.marquee-wrap {
+  overflow: hidden; border-radius: 1rem;
+  border: 1px solid rgba(255,255,255,.08);
+  background: rgba(255,255,255,.03);
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+}
+.marquee-track { display: flex; width: max-content; animation: marquee 26s linear infinite; }
+.marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+.marquee-chunk { display: flex; }
+.marquee-word {
+  padding: .65rem 1.1rem; white-space: nowrap;
+  font-family: inherit; font-weight: 800; letter-spacing: .18em; font-size: .78rem;
+  background: linear-gradient(92deg, var(--accent-a), var(--accent-b));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Animated gradient border on hero / premium cards */
+.beam { animation: none; }
+.chip { transition: transform .2s; }
+.chip:hover { transform: translateY(-1px); }
+
+/* Page/view entrance handled by framer-motion; add smooth scrolling */
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
+/* ===== Animation boost: clearly visible motion ===== */
+.orb { animation-duration: 9s !important; }
+@keyframes orb-drift-boost {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(70px, 45px) scale(1.18); }
+  66% { transform: translate(-50px, 80px) scale(0.92); }
+}
+.orb { animation-name: orb-drift-boost !important; }
+.marquee-track { animation-duration: 15s !important; }
+.text-gradient { animation-duration: 2.6s !important; }
+.hero-shine {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+}
+.hero-shine::after {
+  content: ''; position: absolute; top: -20%; bottom: -20%; width: 34%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.13), transparent);
+  transform: translateX(-220%) skewX(-14deg);
+  animation: hero-sweep 4.2s ease-in-out infinite;
+}
+@keyframes hero-sweep { 55%, 100% { transform: translateX(420%) skewX(-14deg); } }
+.btn-primary { animation: btn-glow 2.4s ease-in-out infinite; }
+@keyframes btn-glow {
+  0%, 100% { box-shadow: 0 0 0 rgba(34,211,238,0); }
+  50% { box-shadow: 0 6px 28px -4px var(--theme-glow), 0 0 22px -2px var(--accent-a); }
+}
+.glass { animation: card-in .7s cubic-bezier(.22,1,.36,1) both; }
+@keyframes card-in { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: none; } }
+
+/* ===== Officer+ premium personal animations (theme-coloured) ===== */
+.anim-fx { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.anim-fx::before, .anim-fx::after { content: ''; position: absolute; inset: -20%; opacity: 0; }
+html[data-personal-anim="aurora-waves"] .anim-fx::before {
+  opacity: .5;
+  background:
+    radial-gradient(55% 38% at 22% 18%, var(--theme-glow), transparent 70%),
+    radial-gradient(50% 36% at 82% 30%, var(--theme-glow), transparent 70%),
+    linear-gradient(115deg, transparent 30%, var(--theme-glow) 48%, transparent 66%);
+  background-size: 160% 160%;
+  animation: fx-waves 9s ease-in-out infinite alternate;
+}
+@keyframes fx-waves { from { background-position: 0% 0%, 100% 0%, 0% 0%; transform: rotate(-2deg); } to { background-position: 60% 40%, 30% 60%, 100% 50%; transform: rotate(2deg) scale(1.06); } }
+html[data-personal-anim="starfall"] .anim-fx::before {
+  opacity: .8;
+  background-image:
+    radial-gradient(2px 2px at 12% 8%, var(--accent-a), transparent),
+    radial-gradient(2px 2px at 34% 22%, #fff, transparent),
+    radial-gradient(3px 3px at 58% 6%, var(--accent-b), transparent),
+    radial-gradient(2px 2px at 76% 18%, var(--accent-a), transparent),
+    radial-gradient(2px 2px at 90% 30%, #fff, transparent),
+    radial-gradient(2px 2px at 22% 42%, var(--accent-b), transparent),
+    radial-gradient(3px 3px at 66% 48%, var(--accent-a), transparent),
+    radial-gradient(2px 2px at 44% 64%, #fff, transparent);
+  background-size: 100% 55%;
+  animation: fx-fall 7s linear infinite;
+}
+@keyframes fx-fall { from { transform: translateY(-55%); } to { transform: translateY(55%); } }
+html[data-personal-anim="neon-pulse"] .anim-fx::before {
+  opacity: .55; inset: auto; left: 50%; top: 34%; width: 72vmin; height: 72vmin;
+  border-radius: 9999px; transform: translate(-50%, -50%);
+  background: radial-gradient(circle, transparent 52%, var(--theme-glow) 68%, transparent 78%);
+  animation: fx-pulse 3.4s ease-in-out infinite;
+}
+@keyframes fx-pulse { 0%,100% { transform: translate(-50%,-50%) scale(.82); opacity: .3; } 50% { transform: translate(-50%,-50%) scale(1.18); opacity: .65; } }
+html[data-personal-anim="grid-rush"] .anim-fx::before {
+  opacity: .35;
+  background-image:
+    linear-gradient(var(--theme-glow) 1px, transparent 1px),
+    linear-gradient(90deg, var(--theme-glow) 1px, transparent 1px);
+  background-size: 54px 54px;
+  animation: fx-grid 2.8s linear infinite;
+  mask-image: radial-gradient(70% 60% at 50% 42%, #000 30%, transparent 100%);
+}
+@keyframes fx-grid { from { background-position: 0 0, 0 0; } to { background-position: 0 54px, 54px 0; } }
+html[data-personal-anim="ember-rise"] .anim-fx::before {
+  opacity: .85;
+  background-image:
+    radial-gradient(3px 3px at 16% 88%, var(--accent-a), transparent),
+    radial-gradient(2px 2px at 38% 96%, var(--accent-b), transparent),
+    radial-gradient(3px 3px at 57% 84%, var(--accent-a), transparent),
+    radial-gradient(2px 2px at 74% 94%, #fff, transparent),
+    radial-gradient(3px 3px at 88% 86%, var(--accent-b), transparent),
+    radial-gradient(2px 2px at 28% 72%, var(--accent-a), transparent);
+  background-size: 100% 60%;
+  animation: fx-rise 8s linear infinite;
+}
+@keyframes fx-rise { from { transform: translateY(45%); } to { transform: translateY(-60%); } }
+html[data-personal-anim="beam-sweep"] .anim-fx::before {
+  opacity: .6;
+  background: linear-gradient(100deg, transparent 42%, var(--theme-glow) 50%, transparent 58%);
+  background-size: 220% 100%;
+  animation: fx-beam 5.5s ease-in-out infinite;
+}
+@keyframes fx-beam { 0% { background-position: 120% 0; } 55%,100% { background-position: -120% 0; } }
+@media (prefers-reduced-motion: reduce) { .anim-fx::before { animation: none !important; } }
+
+/* ===== Phone WebView performance (lag fix v1.1) =====
+   backdrop-blur on sticky header/bottom-nav + every .glass card forces the
+   phone GPU to re-blur the whole screen on every scroll frame. On touch
+   devices: solid translucent backgrounds, no blur, no infinite decorative
+   animations. Desktop look is unchanged. */
+@media (max-width: 767px), (pointer: coarse) {
+  *, *::before, *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  header { background-color: rgba(10, 10, 15, 0.96) !important; }
+  .glass {
+    background-color: rgba(255, 255, 255, 0.055);
+    animation: none !important;
+    transition: none !important;
+  }
+  .glass:hover { background-image: none; }
+  .orb, .anim-fx, .hero-shine { display: none !important; }
+  .aurora::after, .grid-overlay { animation: none !important; }
+  .text-gradient, header .text-gradient { animation: none !important; }
+  .btn-primary { animation: none !important; }
+  .btn-primary::after { display: none !important; }
+  .beam::before { animation: none !important; }
+  main h2 { animation: none !important; }
+  html { scroll-behavior: auto; }
+}
+@media (max-width: 767px), (pointer: coarse) {
+  /* Aggressive: no decorative animation or glow shadow anywhere on phone.
+     Only loading spinners/pulse keep moving. */
+  *:not(.animate-spin):not(.animate-pulse),
+  *:not(.animate-spin):not(.animate-pulse)::before,
+  *:not(.animate-spin):not(.animate-pulse)::after {
+    animation: none !important;
+  }
+  .glass, .btn-primary, .btn-ghost, [class*="shadow-glow"], [class*="shadow-2xl"] {
+    box-shadow: none !important;
+  }
+  .marquee-track { transform: none !important; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* ===== v1.3 visible-but-cheap animation + first-user wow =====
+   Transform/opacity only, no blur, capped particles. Exempted from the
+   phone animation blanket below by later, more specific rules. */
+.hero-particle { position: absolute; border-radius: 9999px; opacity: .2; pointer-events: none; will-change: transform, opacity; animation: hero-float var(--hd,3s) ease-in-out var(--hdelay,0s) infinite; }
+@keyframes hero-float { 0%,100% { transform: translateY(0) scale(1); opacity: .15; } 50% { transform: translateY(-18px) scale(1.6); opacity: 1; } }
+.anim-preview { position: relative; height: 64px; overflow: hidden; border-radius: 14px; border: 1px solid rgba(255,255,255,.25); background: #0d0d16; }
+.anim-preview::before { content: ''; position: absolute; inset: -30%; opacity: .9; }
+.anim-preview[data-anim="aurora-waves"]::before { background: radial-gradient(55% 60% at 25% 30%, var(--theme-glow), transparent 70%), linear-gradient(115deg, transparent 30%, var(--theme-glow) 50%, transparent 68%); background-size: 160% 160%; animation: fx-waves 4s ease-in-out infinite alternate; }
+.anim-preview[data-anim="starfall"]::before { background-image: radial-gradient(2px 2px at 15% 10%, var(--accent-a), transparent), radial-gradient(2px 2px at 45% 30%, #fff, transparent), radial-gradient(3px 3px at 75% 15%, var(--accent-b), transparent), radial-gradient(2px 2px at 60% 55%, var(--accent-a), transparent); background-size: 100% 60%; animation: fx-fall 3s linear infinite; }
+.anim-preview[data-anim="neon-pulse"]::before { inset: auto; left: 50%; top: 50%; width: 90px; height: 90px; border-radius: 9999px; background: radial-gradient(circle, transparent 50%, var(--theme-glow) 68%, transparent 80%); animation: fx-pulse 2.2s ease-in-out infinite; }
+.anim-preview[data-anim="grid-rush"]::before { background-image: linear-gradient(var(--theme-glow) 1px, transparent 1px), linear-gradient(90deg, var(--theme-glow) 1px, transparent 1px); background-size: 26px 26px; animation: fx-grid 1.6s linear infinite; }
+.anim-preview[data-anim="ember-rise"]::before { background-image: radial-gradient(3px 3px at 20% 85%, var(--accent-a), transparent), radial-gradient(2px 2px at 55% 95%, var(--accent-b), transparent), radial-gradient(3px 3px at 82% 80%, #fff, transparent); background-size: 100% 65%; animation: fx-rise 3.4s linear infinite; }
+.anim-preview[data-anim="beam-sweep"]::before { background: linear-gradient(100deg, transparent 40%, var(--theme-glow) 50%, transparent 60%); background-size: 220% 100%; animation: fx-beam 2.6s ease-in-out infinite; }
+.anim-preview-label { position: absolute; left: 10px; bottom: 8px; z-index: 1; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 6px #000; }
+.splash { position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; background: radial-gradient(60% 45% at 50% 32%, var(--theme-glow), transparent 70%), #0a0a0f; animation: splash-in .45s ease-out both; }
+@keyframes splash-in { from { opacity: 0; } to { opacity: 1; } }
+.splash-logo { animation: splash-pop .7s cubic-bezier(.22,1,.36,1) both; }
+@keyframes splash-pop { from { transform: scale(.6) translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.splash-word { display: inline-block; opacity: 0; animation: splash-word .5s ease-out forwards; }
+@keyframes splash-word { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (max-width: 767px), (pointer: coarse) {
+  /* Signature animation stays VISIBLE on phone (cheap: transform/opacity) */
+  .anim-fx { display: block !important; }
+  .hero-particle { animation: hero-float var(--hd,3s) ease-in-out var(--hdelay,0s) infinite !important; }
+  .anim-preview[data-anim="aurora-waves"]::before { animation: fx-waves 4s ease-in-out infinite alternate !important; }
+  .anim-preview[data-anim="starfall"]::before { animation: fx-fall 3s linear infinite !important; }
+  .anim-preview[data-anim="neon-pulse"]::before { animation: fx-pulse 2.2s ease-in-out infinite !important; }
+  .anim-preview[data-anim="grid-rush"]::before { animation: fx-grid 1.6s linear infinite !important; }
+  .anim-preview[data-anim="ember-rise"]::before { animation: fx-rise 3.4s linear infinite !important; }
+  .anim-preview[data-anim="beam-sweep"]::before { animation: fx-beam 2.6s ease-in-out infinite !important; }
+  html[data-personal-anim="aurora-waves"] .anim-fx::before { animation: fx-waves 9s ease-in-out infinite alternate !important; opacity: .65; }
+  html[data-personal-anim="starfall"] .anim-fx::before { animation: fx-fall 7s linear infinite !important; }
+  html[data-personal-anim="neon-pulse"] .anim-fx::before { animation: fx-pulse 3.4s ease-in-out infinite !important; }
+  html[data-personal-anim="grid-rush"] .anim-fx::before { animation: fx-grid 2.8s linear infinite !important; }
+  html[data-personal-anim="ember-rise"] .anim-fx::before { animation: fx-rise 8s linear infinite !important; }
+  html[data-personal-anim="beam-sweep"] .anim-fx::before { animation: fx-beam 5.5s ease-in-out infinite !important; }
+  .splash { animation: splash-in .45s ease-out both !important; }
+  .splash-logo { animation: splash-pop .7s cubic-bezier(.22,1,.36,1) both !important; }
+  .splash-word { animation: splash-word .5s ease-out forwards !important; }
+}
+html.anim-paused .anim-fx::before, html.anim-paused .hero-particle { animation-play-state: paused !important; }

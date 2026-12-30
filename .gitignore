@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+.DS_Store
+
+# Secrets / signing — never commit
+*.keystore
+keystore-password.txt
+android/keystore.properties
+android/local.properties
+
+# Android build output
+android/.gradle/
+android/app/build/
+android/build/
+android/app/src/main/assets/public/
+
+# Generated APKs
+public/TEAMERROR.apk
+*.apk
+*.aab
